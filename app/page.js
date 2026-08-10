@@ -1,372 +1,193 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
 
 export default function Home() {
-  const [adminClicks, setAdminClicks] = useState(0);
-  const [showAdmin, setShowAdmin] = useState(false);
-  const [adminPassword, setAdminPassword] = useState("");
-  const [adminError, setAdminError] = useState("");
-
-  function handleAdminSecret() {
-    const next = adminClicks + 1;
-
-    setAdminClicks(next);
-
-    if (next >= 8) {
-      setShowAdmin(true);
-      setAdminClicks(0);
-    }
-  }
-
-  function loginAdmin() {
-    if (adminPassword === "30911") {
-      window.location.href = "/admin";
-      return;
-    }
-
-    setAdminError("Mật khẩu quản trị không chính xác.");
-  }
-
   return (
-    <main className="shop-page">
-      <div className="shop-container">
-        <div className="shop-card overflow-hidden">
+    <main className="min-h-screen bg-[#070b14] text-white">
+      {/* BACKGROUND */}
+      <div className="fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#123047_0%,#070b14_45%,#03050a_100%)]" />
 
-          {/* HEADER */}
-          <header className="px-5 pt-5">
-            <nav className="panel px-4 py-4">
-              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[16px] font-bold">
-                <a
-                  href="/"
-                  className="neon transition hover:opacity-80"
-                >
-                  Trang Chủ
-                </a>
+        <div className="absolute left-[-120px] top-[120px] h-[300px] w-[300px] rounded-full bg-cyan-500/10 blur-3xl" />
 
-                <a
-                  href="/shop"
-                  className="transition hover:text-cyan-300"
-                >
-                  🎮 Gói Nạp
-                </a>
+        <div className="absolute right-[-100px] top-[350px] h-[300px] w-[300px] rounded-full bg-purple-500/10 blur-3xl" />
+      </div>
 
-                <a
-                  href="/wallet"
-                  className="transition hover:text-cyan-300"
-                >
-                  💳 Nạp Ví
-                </a>
-
-                <a
-                  href="/history"
-                  className="transition hover:text-cyan-300"
-                >
-                  📜 Lịch Sử
-                </a>
-
-                <a
-                  href="/login"
-                  className="text-pink-400 transition hover:text-pink-300"
-                >
-                  Đăng Nhập
-                </a>
-              </div>
-            </nav>
-          </header>
-
-          {/* HERO */}
-          <section className="px-5 pt-8">
-            <div className="panel px-6 py-10 text-center">
-              <div className="mb-4 text-5xl">
-                🎮
-              </div>
-
-              <h1 className="neon text-4xl font-black leading-tight sm:text-5xl">
-                VIPER SHOP
-              </h1>
-
-              <p className="mt-3 text-xl font-bold text-white">
-                HỆ THỐNG NẠP GAME
-              </p>
-
-              <p className="mx-auto mt-4 max-w-md leading-7 text-slate-400">
-                Nạp game nhanh chóng, quản lý đơn hàng rõ ràng
-                và thanh toán bằng số dư ví của bạn.
-              </p>
-
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
-                <a
-                  href="/shop"
-                  className="btn-neon px-7 py-4 text-center"
-                >
-                  🎮 MUA GÓI GAME
-                </a>
-
-                <a
-                  href="/wallet"
-                  className="rounded-xl border border-cyan-400/50 bg-slate-950 px-7 py-4 text-center font-bold text-cyan-300 transition hover:border-cyan-300"
-                >
-                  💳 NẠP TIỀN VÀO VÍ
-                </a>
-              </div>
-            </div>
-          </section>
-
-          {/* SERVICES */}
-          <section className="px-5 pt-6">
-            <div className="grid gap-4">
-
-              <a
-                href="/shop"
-                className="panel block p-6 transition hover:-translate-y-1 hover:border-cyan-400"
-              >
-                <div className="mb-2 text-3xl">🎮</div>
-
-                <h2 className="text-xl font-black neon">
-                  Mua Gói Nạp Game
-                </h2>
-
-                <p className="mt-2 leading-6 text-slate-400">
-                  Chọn game, nhập thông tin tài khoản và
-                  mua gói vật phẩm bằng số dư ví.
-                </p>
-              </a>
-
-              <a
-                href="/wallet"
-                className="panel block p-6 transition hover:-translate-y-1 hover:border-cyan-400"
-              >
-                <div className="mb-2 text-3xl">💳</div>
-
-                <h2 className="text-xl font-black neon">
-                  Nạp Tiền Vào Ví
-                </h2>
-
-                <p className="mt-2 leading-6 text-slate-400">
-                  Nạp bằng chuyển khoản ngân hàng hoặc
-                  thẻ cào điện thoại.
-                </p>
-              </a>
-
-              <a
-                href="/history"
-                className="panel block p-6 transition hover:-translate-y-1 hover:border-cyan-400"
-              >
-                <div className="mb-2 text-3xl">📜</div>
-
-                <h2 className="text-xl font-black neon">
-                  Lịch Sử Giao Dịch
-                </h2>
-
-                <p className="mt-2 leading-6 text-slate-400">
-                  Theo dõi đơn nạp ví và đơn mua game,
-                  bao gồm đơn đang chờ và đơn đã xử lý.
-                </p>
-              </a>
-
-            </div>
-          </section>
-
-          {/* GAMES */}
-          <section className="px-5 pt-6">
-            <div className="panel p-6">
-
-              <h2 className="text-center text-2xl font-black neon">
-                🎯 GAME ĐANG HỖ TRỢ
-              </h2>
-
-              <div className="mt-5 grid grid-cols-2 gap-3">
-
-                <div className="rounded-xl border border-blue-400/30 bg-slate-950 p-4 text-center">
-                  <div className="text-3xl">🔥</div>
-                  <p className="mt-2 font-bold">
-                    Free Fire
-                  </p>
-                  <p className="mt-1 text-sm text-slate-500">
-                    Kim Cương
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-red-400/30 bg-slate-950 p-4 text-center">
-                  <div className="text-3xl">🧱</div>
-                  <p className="mt-2 font-bold">
-                    Roblox
-                  </p>
-                  <p className="mt-1 text-sm text-slate-500">
-                    Robux
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-cyan-400/30 bg-slate-950 p-4 text-center">
-                  <div className="text-3xl">⚔️</div>
-                  <p className="mt-2 font-bold">
-                    Liên Quân Mobile
-                  </p>
-                  <p className="mt-1 text-sm text-slate-500">
-                    Quân Huy
-                  </p>
-                </div>
-
-                <div className="rounded-xl border border-purple-400/30 bg-slate-950 p-4 text-center">
-                  <div className="text-3xl">⚡</div>
-                  <p className="mt-2 font-bold">
-                    Tốc Chiến
-                  </p>
-                  <p className="mt-1 text-sm text-slate-500">
-                    Wild Cores
-                  </p>
-                </div>
-
-              </div>
-            </div>
-          </section>
-
-          {/* HOW IT WORKS */}
-          <section className="px-5 pt-6">
-            <div className="panel p-6">
-
-              <h2 className="text-center text-2xl font-black neon">
-                🚀 MUA GAME NHƯ THẾ NÀO?
-              </h2>
-
-              <div className="mt-6 grid gap-4">
-
-                <div className="flex gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-400 font-black text-slate-950">
-                    1
-                  </div>
-
-                  <div>
-                    <h3 className="font-bold">
-                      Đăng ký tài khoản
-                    </h3>
-
-                    <p className="mt-1 text-sm leading-6 text-slate-400">
-                      Tạo tài khoản VIPER SHOP để sử dụng ví
-                      và quản lý giao dịch.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-400 font-black text-slate-950">
-                    2
-                  </div>
-
-                  <div>
-                    <h3 className="font-bold">
-                      Nạp tiền vào ví
-                    </h3>
-
-                    <p className="mt-1 text-sm leading-6 text-slate-400">
-                      Chuyển khoản hoặc gửi thẻ cào.
-                      Tiền chỉ được cộng sau khi Admin xác nhận.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-400 font-black text-slate-950">
-                    3
-                  </div>
-
-                  <div>
-                    <h3 className="font-bold">
-                      Chọn gói game
-                    </h3>
-
-                    <p className="mt-1 text-sm leading-6 text-slate-400">
-                      Chọn game, chọn gói vật phẩm và nhập
-                      thông tin tài khoản game.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-400 font-black text-slate-950">
-                    4
-                  </div>
-
-                  <div>
-                    <h3 className="font-bold">
-                      Admin xử lý đơn
-                    </h3>
-
-                    <p className="mt-1 text-sm leading-6 text-slate-400">
-                      Đơn được gửi vào hệ thống Admin để
-                      kiểm tra và xử lý.
-                    </p>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </section>
-
-          {/* FOOTER / SECRET ADMIN */}
-          <footer className="px-5 pb-7 pt-8">
-
-            <div className="text-center text-sm text-slate-500">
-              © 2026 VIPER SHOP
-            </div>
-
-            <button
-              type="button"
-              onClick={handleAdminSecret}
-              className="mx-auto mt-4 block rounded-lg px-4 py-2 text-xs text-slate-700 transition hover:text-slate-500"
-              aria-label="VIPER SHOP"
+      <div className="mx-auto min-h-screen max-w-[520px] px-4 py-5">
+        {/* HEADER */}
+        <header className="rounded-3xl border border-cyan-400/70 bg-[#111827]/90 p-4 shadow-[0_0_30px_rgba(0,255,220,0.12)] backdrop-blur">
+          <div className="flex items-center justify-between gap-3">
+            <Link
+              href="/"
+              className="text-xl font-black tracking-wide text-cyan-300"
             >
-              VIPER SHOP • Hệ thống
-            </button>
+              VIPER SHOP
+            </Link>
 
-            {showAdmin && (
-              <div className="panel mt-4 p-5">
+            <Link
+              href="/login"
+              className="rounded-xl bg-cyan-400 px-4 py-2 font-bold text-black transition hover:bg-cyan-300"
+            >
+              Đăng nhập
+            </Link>
+          </div>
 
-                <h3 className="text-center text-xl font-black text-cyan-300">
-                  🔐 KHU VỰC QUẢN TRỊ
-                </h3>
+          <nav className="mt-5 grid grid-cols-2 gap-2 text-center text-sm font-bold">
+            <Link
+              href="/"
+              className="rounded-xl border border-cyan-400/50 bg-cyan-400/10 px-3 py-3 text-cyan-300"
+            >
+              Trang chủ
+            </Link>
 
-                <p className="mt-2 text-center text-sm text-slate-400">
-                  Nhập mật khẩu quản trị để tiếp tục.
-                </p>
+            <Link
+              href="/packages"
+              className="rounded-xl border border-slate-700 bg-[#090e18] px-3 py-3 text-slate-200 transition hover:border-cyan-400"
+            >
+              🎮 Gói nạp
+            </Link>
 
-                <input
-                  type="password"
-                  value={adminPassword}
-                  onChange={(e) => {
-                    setAdminPassword(e.target.value);
-                    setAdminError("");
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      loginAdmin();
-                    }
-                  }}
-                  placeholder="Mật khẩu Admin"
-                  className="input-dark mt-4"
-                />
+            <Link
+              href="/wallet"
+              className="rounded-xl border border-slate-700 bg-[#090e18] px-3 py-3 text-slate-200 transition hover:border-cyan-400"
+            >
+              💳 Nạp ví
+            </Link>
 
-                {adminError && (
-                  <p className="mt-2 text-sm text-red-400">
-                    {adminError}
-                  </p>
-                )}
+            <Link
+              href="/history"
+              className="rounded-xl border border-slate-700 bg-[#090e18] px-3 py-3 text-slate-200 transition hover:border-cyan-400"
+            >
+              📜 Lịch sử
+            </Link>
+          </nav>
+        </header>
 
-                <button
-                  type="button"
-                  onClick={loginAdmin}
-                  className="btn-neon mt-4 w-full px-5 py-3"
-                >
-                  XÁC NHẬN
-                </button>
+        {/* HERO */}
+        <section className="mt-6 rounded-3xl border border-cyan-400/50 bg-[#111827]/90 p-7 text-center shadow-[0_0_35px_rgba(0,255,220,0.10)]">
+          <div className="mb-4 text-5xl">🎮</div>
 
-              </div>
-            )}
+          <h1 className="text-4xl font-black leading-tight text-cyan-300 drop-shadow-[0_0_12px_rgba(0,255,220,0.45)]">
+            VIPER SHOP
+          </h1>
 
-          </footer>
+          <p className="mt-3 text-lg font-bold text-white">
+            SHOP NẠP GAME UY TÍN
+          </p>
 
-        </div>
+          <p className="mt-3 text-sm leading-6 text-slate-300">
+            Nạp game nhanh chóng, quản lý số dư trong ví và theo dõi
+            toàn bộ giao dịch ngay trên tài khoản của bạn.
+          </p>
+
+          <div className="mt-7 grid grid-cols-2 gap-3">
+            <Link
+              href="/register"
+              className="rounded-2xl bg-cyan-400 px-4 py-4 font-black text-black shadow-[0_0_25px_rgba(0,255,220,0.25)] transition hover:scale-[1.02]"
+            >
+              ĐĂNG KÝ
+            </Link>
+
+            <Link
+              href="/login"
+              className="rounded-2xl border border-cyan-400 bg-[#09101c] px-4 py-4 font-black text-cyan-300 transition hover:bg-cyan-400/10"
+            >
+              ĐĂNG NHẬP
+            </Link>
+          </div>
+        </section>
+
+        {/* SERVICES */}
+        <section className="mt-5 space-y-4">
+          <Link
+            href="/packages"
+            className="block rounded-3xl border border-slate-700 bg-[#111827]/95 p-6 transition hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(0,255,220,0.12)]"
+          >
+            <div className="text-3xl">🎮</div>
+
+            <h2 className="mt-3 text-2xl font-black text-cyan-300">
+              Mua Gói Nạp Game
+            </h2>
+
+            <p className="mt-2 text-slate-300">
+              Chọn game, chọn gói vật phẩm, nhập thông tin tài khoản
+              và thanh toán bằng số dư ví.
+            </p>
+          </Link>
+
+          <Link
+            href="/wallet"
+            className="block rounded-3xl border border-slate-700 bg-[#111827]/95 p-6 transition hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(0,255,220,0.12)]"
+          >
+            <div className="text-3xl">💳</div>
+
+            <h2 className="mt-3 text-2xl font-black text-cyan-300">
+              Nạp Tiền Vào Ví
+            </h2>
+
+            <p className="mt-2 text-slate-300">
+              Nạp tiền bằng chuyển khoản ngân hàng hoặc gửi thẻ cào.
+              Tiền chỉ được cộng sau khi admin xác nhận.
+            </p>
+          </Link>
+
+          <Link
+            href="/history"
+            className="block rounded-3xl border border-slate-700 bg-[#111827]/95 p-6 transition hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(0,255,220,0.12)]"
+          >
+            <div className="text-3xl">📜</div>
+
+            <h2 className="mt-3 text-2xl font-black text-cyan-300">
+              Lịch Sử Giao Dịch
+            </h2>
+
+            <p className="mt-2 text-slate-300">
+              Theo dõi các đơn nạp ví, nạp thẻ và mua gói game.
+            </p>
+          </Link>
+        </section>
+
+        {/* GAMES */}
+        <section className="mt-5 rounded-3xl border border-slate-700 bg-[#111827]/95 p-6">
+          <h2 className="text-center text-2xl font-black text-cyan-300">
+            🎯 GAME HỖ TRỢ
+          </h2>
+
+          <div className="mt-5 grid grid-cols-2 gap-3">
+            <div className="rounded-2xl border border-slate-700 bg-[#080d17] p-4 text-center">
+              <div className="text-3xl">🔥</div>
+              <p className="mt-2 font-bold">Free Fire</p>
+              <p className="text-xs text-slate-400">Kim cương</p>
+            </div>
+
+            <div className="rounded-2xl border border-slate-700 bg-[#080d17] p-4 text-center">
+              <div className="text-3xl">🧱</div>
+              <p className="mt-2 font-bold">Roblox</p>
+              <p className="text-xs text-slate-400">Robux</p>
+            </div>
+
+            <div className="rounded-2xl border border-slate-700 bg-[#080d17] p-4 text-center">
+              <div className="text-3xl">⚔️</div>
+              <p className="mt-2 font-bold">Liên Quân</p>
+              <p className="text-xs text-slate-400">Quân Huy</p>
+            </div>
+
+            <div className="rounded-2xl border border-slate-700 bg-[#080d17] p-4 text-center">
+              <div className="text-3xl">⚡</div>
+              <p className="mt-2 font-bold">Tốc Chiến</p>
+              <p className="text-xs text-slate-400">Wild Cores</p>
+            </div>
+          </div>
+        </section>
+
+        {/* FOOTER */}
+        <footer className="py-8 text-center text-sm text-slate-500">
+          <p>© 2026 VIPER SHOP</p>
+          <p className="mt-1">
+            Hệ thống nạp game tự động xử lý đơn hàng
+          </p>
+        </footer>
       </div>
     </main>
   );
